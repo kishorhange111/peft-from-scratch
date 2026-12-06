@@ -92,6 +92,7 @@ def main(argv=None):
     ap.add_argument("--out", default="results/arms")
     ap.add_argument("--steps", type=int, default=600)
     ap.add_argument("--batch", type=int, default=16)
+    ap.add_argument("--micro", type=int, default=4)
     ap.add_argument("--eval-limit", type=int, default=0)
     a = ap.parse_args(argv)
     from datasets import load_dataset
@@ -130,11 +131,18 @@ def main(argv=None):
             f = min(1, (step + 1) / 30) * 0.5 * (1 + math.cos(math.pi * step / a.steps))
             for g, b0 in zip(opt.param_groups, base_lrs, strict=True):
                 g["lr"] = b0 * f
-            with torch.autocast("cuda", dtype=torch.bfloat16):
-                loss = model(
-                    input_ids=ids.cuda(), attention_mask=att.cuda(), labels=lab.cuda()
-                ).loss
-            loss.backward()
+            # micro-batches weighted by their target-token counts: the full-batch gradient
+            n_tok = int((lab[:, 1:] != -100).sum())
+            loss = 0.0
+            for m in range(0, a.batch, a.micro):
+                sl = slice(m, m + a.micro)
+                k = int((lab[sl, 1:] != -100).sum())
+                with torch.autocast("cuda", dtype=torch.bfloat16):
+                    out = model(input_ids=ids[sl].cuda(), attention_mask=att[sl].cuda(),
+                                labels=lab[sl].cuda())  # fmt: skip
+                part = out.loss * k / n_tok
+                part.backward()
+                loss = loss + part.detach()
             gn = torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad],
                                                 1.0)  # fmt: skip
             opt.step()
