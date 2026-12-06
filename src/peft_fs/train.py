@@ -138,9 +138,9 @@ def main(argv=None):
                 sl = slice(m, m + a.micro)
                 k = int((lab[sl, 1:] != -100).sum())
                 with torch.autocast("cuda", dtype=torch.bfloat16):
-                    out = model(input_ids=ids[sl].cuda(), attention_mask=att[sl].cuda(),
-                                labels=lab[sl].cuda())  # fmt: skip
-                part = out.loss * k / n_tok
+                    o = model(input_ids=ids[sl].cuda(), attention_mask=att[sl].cuda(),
+                              labels=lab[sl].cuda())  # fmt: skip
+                part = o.loss * k / n_tok
                 part.backward()
                 loss = loss + part.detach()
             gn = torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad],
