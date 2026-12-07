@@ -1,0 +1,16 @@
+{
+ "arm": "vera_r256",
+ "method": "vera",
+ "rank": 256,
+ "alpha": 0,
+ "lr": 0.004,
+ "ratio": null,
+ "trainable": 347136,
+ "total": 498049984,
+ "train_s": 484.93881583213806,
+ "peak_mem_gb": 8.395290624,
+ "final_loss_avg50": 0.5245875471830368,
+ "accuracy": 0.36770280515542075,
+ "n": 1319,
+ "mean_tokens": 102.73843821076574
+}

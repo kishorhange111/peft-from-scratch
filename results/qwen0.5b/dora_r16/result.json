@@ -1,0 +1,16 @@
+{
+ "arm": "dora_r16",
+ "method": "dora",
+ "rank": 16,
+ "alpha": 32,
+ "lr": 0.0002,
+ "ratio": null,
+ "trainable": 9102336,
+ "total": 503135168,
+ "train_s": 627.1820678710938,
+ "peak_mem_gb": 8.641722368,
+ "final_loss_avg50": 0.40783065140247343,
+ "accuracy": 0.35860500379075055,
+ "n": 1319,
+ "mean_tokens": 99.95905989385898
+}

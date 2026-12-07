@@ -1,0 +1,16 @@
+{
+ "arm": "lora_r16",
+ "method": "lora",
+ "rank": 16,
+ "alpha": 32,
+ "lr": 0.0002,
+ "ratio": null,
+ "trainable": 8798208,
+ "total": 502831040,
+ "train_s": 453.72795391082764,
+ "peak_mem_gb": 7.547141632,
+ "final_loss_avg50": 0.41083466589450834,
+ "accuracy": 0.36542835481425323,
+ "n": 1319,
+ "mean_tokens": 97.89916603487491
+}

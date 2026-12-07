@@ -1,0 +1,16 @@
+{
+ "arm": "rslora_r256",
+ "method": "rslora",
+ "rank": 256,
+ "alpha": 32,
+ "lr": 0.0002,
+ "ratio": null,
+ "trainable": 140771328,
+ "total": 634804160,
+ "train_s": 479.06160020828247,
+ "peak_mem_gb": 10.122256384,
+ "final_loss_avg50": 0.3430422842502594,
+ "accuracy": 0.3419257012888552,
+ "n": 1319,
+ "mean_tokens": 94.40788476118271
+}
