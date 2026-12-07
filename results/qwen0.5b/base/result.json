@@ -1,0 +1,11 @@
+{
+ "arm": "base",
+ "method": null,
+ "rank": 0,
+ "alpha": 0,
+ "lr": 0,
+ "ratio": null,
+ "accuracy": 0.2312357846853677,
+ "n": 1319,
+ "mean_tokens": 342.3184230477635
+}

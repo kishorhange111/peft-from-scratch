@@ -1,0 +1,16 @@
+{
+ "arm": "full",
+ "method": "full",
+ "rank": 0,
+ "alpha": 0,
+ "lr": 1e-05,
+ "ratio": null,
+ "trainable": 494032768,
+ "total": 494032832,
+ "train_s": 548.8508460521698,
+ "peak_mem_gb": 15.868364288,
+ "final_loss_avg50": 0.3298924893140793,
+ "accuracy": 0.36997725549658833,
+ "n": 1319,
+ "mean_tokens": 96.53146322971948
+}

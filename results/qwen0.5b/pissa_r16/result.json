@@ -1,0 +1,16 @@
+{
+ "arm": "pissa_r16",
+ "method": "pissa",
+ "rank": 16,
+ "alpha": 32,
+ "lr": 2e-05,
+ "ratio": null,
+ "trainable": 8798208,
+ "total": 502831040,
+ "train_s": 453.6688711643219,
+ "peak_mem_gb": 7.55203584,
+ "final_loss_avg50": 0.4647298127412796,
+ "accuracy": 0.37225170583775585,
+ "n": 1319,
+ "mean_tokens": 101.10310841546627
+}
